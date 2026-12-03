@@ -19,13 +19,22 @@
 
 项目用原生微信小程序的 WXML、WXSS 和 JavaScript 编写。四个底部入口在 [`app.json`](app.json) 中配置，页面通过 [`api/http.js`](api/http.js) 封装的 `wx.request` 访问业务接口。
 
+购物车把本次选中的规格传给确认订单页。确认页会向测试服务读取选中商品的结算信息和默认收货地址，再显示在页面上。「确认订单」按钮保留在界面中，当前没有接上提交订单的处理逻辑。可以对照[结算界面](pages/settlement/settlement.wxml)和[结算脚本](pages/settlement/settlement.js)查看这一段。
+
 ## 在本机调试
 
-1. 克隆仓库，用[微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)导入包含 `app.json` 的仓库根目录，使用自己有权限的测试小程序配置。
-2. 仓库已包含 `miniprogram_npm`。如果要重建依赖，在根目录运行 `npm ci`，然后在开发者工具中选择「工具 → 构建 npm」。
-3. 将 [`api/http.js`](api/http.js) 中的 `https` 基础地址换成自己的业务测试 API，按[微信网络请求文档](https://developers.weixin.qq.com/miniprogram/dev/framework/ability/network.html)配置对应的请求合法域名，再点「编译」。
+~~~bash
+git clone https://github.com/HuaHua-Technophile/ShaoShop.git
+cd ShaoShop
+~~~
 
-登录、商品和购物车数据取决于实际接入的测试服务。GitHub Pages 用来读项目介绍。当前可从源码核实的结算流程到确认订单页为止。
+1. 导入前，把本地副本的 [`api/http.js`](api/http.js) 中 `https` 的值换成获准使用的业务测试接口。程序一启动就会请求网络字体和登录接口。
+2. 用[微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)导入包含 `app.json` 的仓库根目录，选择自己有权使用的测试 AppID。按[微信网络请求文档](https://developers.weixin.qq.com/miniprogram/dev/framework/ability/network.html)设置测试域名。
+3. 仓库已有 `miniprogram_npm`。如需重建，在根目录运行 `npm ci`，再在开发者工具里选择「工具 → 构建 npm」。依赖就绪后编译。
+
+### 如果首页没有商品
+
+先在开发者工具的「网络」中确认请求发到了测试域名，以及 [`app.js`](app.js) 发出的登录请求是否成功。若登录已通过，再检查测试服务是否提供分类、商品和规格数据。商品详情和购物车里的数据也来自接口。调试时使用测试账号，分享排查记录前去除登录响应与地址数据。
 
 ## 管理后台
 
