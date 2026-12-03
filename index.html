@@ -43,6 +43,7 @@
           <a class="primary" href="#journey">看购物流程 <span aria-hidden="true">↓</span></a>
           <a class="quiet" href="https://github.com/HuaHua-Technophile/ShaoShop/blob/main/README.md">读项目 README <span aria-hidden="true">↗</span></a>
         </div>
+        <p class="hero-note">这里是源码导览。小程序尚未接入订单提交。</p>
       </div>
       <figure class="hero-art">
         <img src="assets/market.jpg" width="1400" height="933" alt="阳光下的编织购物袋，装着橘子和青菜" fetchpriority="high">
@@ -94,8 +95,9 @@
     <section class="preview wrap" id="preview" aria-labelledby="preview-title">
       <div class="preview-content">
         <h2 id="preview-title">在本机查看小程序</h2>
-        <p>用微信开发者工具导入仓库，按 README 准备小程序配置。浏览商品和确认订单需要连接有权使用的后端测试接口。</p>
+        <p>先在本地副本配置有权使用的测试接口，再用测试 AppID 导入微信开发者工具。商品、购物车和收货地址由测试接口提供。</p>
         <a class="primary" href="https://github.com/HuaHua-Technophile/ShaoShop/blob/main/README.md#在本机调试">查看导入和配置步骤 <span aria-hidden="true">↗</span></a>
+        <p class="preview-help"><a href="#questions">查看联调常见问题 <span aria-hidden="true">↓</span></a></p>
       </div>
       <dl class="preview-notes">
         <div><dt>开发工具</dt><dd><a href="https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html">微信开发者工具 <span aria-hidden="true">↗</span></a></dd></div>
@@ -103,11 +105,30 @@
         <div><dt>相关仓库</dt><dd><a href="https://github.com/HuaHua-Technophile/ShaoShop-Admin">ShaoShop-Admin 商城管理前端 <span aria-hidden="true">↗</span></a></dd></div>
       </dl>
     </section>
+    <section class="questions" id="questions" aria-labelledby="questions-title">
+      <div class="wrap questions-layout">
+        <h2 id="questions-title">联调时常问</h2>
+        <div class="question-list">
+          <details>
+            <summary>测试接口在哪里改？</summary>
+            <p>导入前修改 <a href="https://github.com/HuaHua-Technophile/ShaoShop/blob/main/api/http.js"><code>api/http.js</code></a> 的基础地址。小程序一启动就会请求字体和登录接口。</p>
+          </details>
+          <details>
+            <summary>为什么首页看不到商品？</summary>
+            <p>先在开发者工具的「网络」里核对请求域名和登录响应。登录成功后，再检查测试服务是否提供商品和规格数据。</p>
+          </details>
+          <details>
+            <summary>「确认订单」会提交订单吗？</summary>
+            <p>当前结算页会读取选中的商品与默认收货地址。<a href="https://github.com/HuaHua-Technophile/ShaoShop/blob/main/pages/settlement/settlement.js">结算页脚本</a>还没有实现按钮对应的提交逻辑。</p>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-row">
       <a class="footer-brand" href="#top"><img src="assets/original-wordmark.jpg" width="460" height="128" alt="返回页首：韶商汇 ShaoShop 原项目标志" loading="lazy"></a>
-      <p>此页为源码介绍。小程序界面请通过微信开发者工具查看。</p>
+      <p>可用微信开发者工具查看小程序界面。</p>
       <a href="https://github.com/HuaHua-Technophile/ShaoShop">项目仓库 <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
