@@ -1,106 +1,34 @@
-<p align="center">
-  <a href="https://github.com/HuaHua-Technophile/ShaoShop">
-    <img src="https://imglink.win/image/2025/07/11/GWAZu.png" width="200" alt="ShaoShop Logo">
-  </a>
+# 韶商汇 · ShaoShop
+
+<p>
+  <img src="docs/showcase/shaoshop-banner.jpg" alt="韶商汇微信小程序源码封面，右侧是装着柑橘和青菜的编织购物袋" width="960">
 </p>
 
-<h1 align="center">韶商汇 (ShaoShop)</h1>
+韶商汇是一个面向本地购物的微信小程序客户端。首页和分类页负责找商品。进入详情后可以选规格、改数量，再把商品放进购物车。这份源码也保留了从购物车到确认订单页的界面。
 
-<p align="center">
-  <strong>一站式本地购物平台 | 韶汇苑, 更惠源, 为会员</strong>
-</p>
+[看项目介绍](https://huahua-technophile.github.io/ShaoShop/) · [查看管理后台源码](https://github.com/HuaHua-Technophile/ShaoShop-Admin)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/platform-微信小程序-green?style=flat" alt="Platform">
-  <img src="https://img.shields.io/github/repo-size/HuaHua-Technophile/ShaoShop?style=flat" alt="Repo Size">
-  <a href="https://github.com/HuaHua-Technophile/ShaoShop/stargazers">
-    <img src="https://img.shields.io/github/stars/HuaHua-Technophile/ShaoShop?style=flat&logo=github" alt="Stars">
-  </a>
-  <a href="https://github.com/HuaHua-Technophile/ShaoShop/fork">
-    <img src="https://img.shields.io/github/forks/HuaHua-Technophile/ShaoShop?style=flat&logo=github" alt="Forks">
-  </a>
-</p>
+## 从找商品到确认订单
 
-## ✨ 项目简介
+| 在小程序里 | 对应源码 |
+| --- | --- |
+| 从首页或分类进入商品详情 | [首页](pages/index/)、[分类页](pages/classification/) |
+| 选择规格和数量、加入购物车 | [商品详情页](pages/productDetail/) |
+| 勾选商品、调整数量、进入确认订单 | [购物车](pages/cart/)、[确认订单页](pages/settlement/) |
+| 收货地址与优惠券页面 | [地址管理](pages/addressManagement/)、[优惠券页](pages/coupon/) |
 
-韶商汇 (ShaoShop) 是一个功能完备、体验流畅的微信电商小程序客户端。我们致力于打造一个便捷的本地化购物平台——“韶汇苑”，为会员提供“更惠源”的优质商品与服务。项目实现了从商品浏览、搜索、购物车到下单、结算、用户管理等全套电商核心功能。
+项目用原生微信小程序的 WXML、WXSS 和 JavaScript 编写。四个底部入口在 [`app.json`](app.json) 中配置，页面通过 [`api/http.js`](api/http.js) 封装的 `wx.request` 访问业务接口。
 
-## 🚀 功能特性
+## 在本机调试
 
-- 🏠 **首页展示**：精美的轮播图、个性化的商品推荐，打造愉悦的购物起点。
-- 🛍️ **商品模块**：清晰的商品分类浏览，强大的商品搜索功能，以及详尽的商品详情展示。
-- 🛒 **购物流程**：支持将商品轻松加入购物车，方便地管理购物车商品，并能快捷地从购物车下单。
-- 💳 **订单结算**：灵活选择收货地址、使用优惠券，完成最终的结算流程。
-- 👤 **用户中心**：提供完善的用户功能，包括管理个人信息、维护收货地址、查看优惠券等。
+1. 克隆仓库，用[微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)导入包含 `app.json` 的仓库根目录，使用自己有权限的测试小程序配置。
+2. 仓库已包含 `miniprogram_npm`。如果要重建依赖，在根目录运行 `npm ci`，然后在开发者工具中选择「工具 → 构建 npm」。
+3. 将 [`api/http.js`](api/http.js) 中的 `https` 基础地址换成自己的业务测试 API，按[微信网络请求文档](https://developers.weixin.qq.com/miniprogram/dev/framework/ability/network.html)配置对应的请求合法域名，再点「编译」。
 
-## 🛠️ 技术栈
+登录、商品和购物车数据取决于实际接入的测试服务。GitHub Pages 用来读项目介绍。当前可从源码核实的结算流程到确认订单页为止。
 
-- **前端框架**：原生微信小程序 (WXML, WXSS, JavaScript)
-- **增强能力**：
-  - 🧩 `miniprogram-computed`: 为页面和组件引入响应式的计算属性，简化逻辑。
-  - 🔗 `spa-custom-hooks`: 提供强大的 Hooks 能力，实现逻辑的高效复用。
-- **UI & 视觉**：
-  - 💅 `Bootstrap-MiniProgram`: 引入成熟的样式库，提升开发效率。
-  - ✨ `iconfont`: 使用矢量图标字体，保证图标清晰美观。
-  - 🎨 自定义导航栏组件，提供更统一、灵活的界面体验。
-- **后端通信**：
-  - 📡 所有 API 请求均通过 `wx.request` 发起。
-  - 📦 在 `api/http.js` 中对请求进行统一封装，采用 Promise 进行优雅的异步处理。
-  - 🔑 通过在请求头中携带 Token 实现安全可靠的用户认证。
+## 管理后台
 
-## 📁 目录结构
+[ShaoShop-Admin](https://github.com/HuaHua-Technophile/ShaoShop-Admin) 是同一项目的 Vue 3 管理后台前端。小程序和后台各自通过接口与业务服务通信。搭建调试环境时，还需要准备兼容的业务 API。
 
-```
-ShaoShop/
-├── api/                    # 📦 API 请求封装
-│   └── http.js
-├── app.js                  # 🚀 小程序入口文件
-├── app.json                # ⚙️ 小程序全局配置
-├── app.wxss                # 🎨 全局样式
-├── components/             # 🧩 可复用组件
-│   └── custom-navbar/      # 导航栏组件
-├── fonts/                  # ✒️ 图标字体
-├── image/                  # 🖼️ 项目图片资源
-├── miniprogram_npm/        # 📦 npm 包
-├── package.json            # 📄 项目依赖
-├── pages/                  # 📄 主包页面
-│   ├── index/              # 首页
-│   ├── classification/     # 分类页
-│   ├── cart/               # 购物车
-│   ├── mine/               # 我的
-│   ├── productDetail/      # 商品详情
-│   ├── addressManagement/  # 地址管理
-│   ├── newAddress/         # 新增/编辑地址
-│   ├── searchInput/        # 搜索页
-│   ├── settlement/         # 结算页
-│   └── coupon/             # 优惠券
-├── styles/                 # 💅 全局样式库
-│   └── Bootstrap-MiniProgram/
-└── utils/                  # 🛠️ 工具函数
-```
-
-## 🏃 如何运行
-
-1.  **克隆项目** 克隆此仓库到您的本地计算机：
-
-    ```bash
-    git clone https://github.com/HuaHua-Technophile/ShaoShop.git
-    ```
-
-2.  **安装依赖** 🛠️
-
-    - 打开微信开发者工具，导入项目，然后点击菜单栏中的 "工具" -> "构建 npm"。
-    - 或者，在项目根目录下打开终端，执行 `npm install` 命令。
-
-3.  **配置后端服务** ⚙️
-
-    - 本项目的前端代码需要配合 [ShaoShop-Admin](https://github.com/HuaHua-Technophile/ShaoShop-Admin) 后端服务才能完整运行。
-    - 请根据您的后端服务实际地址，修改 `api/http.js` 文件中的 `https` 常量。
-
-    ```javascript
-    // api/http.js
-    export const https = "http://your-backend-api-address";
-    ```
-
-4.  **运行小程序** ✅
-    - 在微信开发者工具中，点击 "编译" 按钮即可在模拟器中查看效果。
+封面为生成插图。
