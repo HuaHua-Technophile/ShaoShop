@@ -6,9 +6,9 @@
 
 韶商汇是一个本地商城的微信小程序客户端。从首页或分类进入详情页，选好规格，把商品加进购物车，再到确认订单页核对信息。项目用原生小程序的 WXML、WXSS 和 JavaScript 编写。
 
-[🛒 走完一次购物](#用一袋橘子走一遍) · [🧭 找前端源码](#源码地图)
+[🛒 选购到确认](#用一袋橘子走一遍) · [🧭 源码](#源码地图)
 
-[项目网站](https://huahua-technophile.github.io/ShaoShop/) · [🧰 本机调试](#在本机调试) · [管理后台](https://github.com/HuaHua-Technophile/ShaoShop-Admin)
+[项目页](https://huahua-technophile.github.io/ShaoShop/) · [🧰 调试](#在本机调试) · [管理端](https://github.com/HuaHua-Technophile/ShaoShop-Admin)
 
 > [!NOTE]
 > 试用可以走到确认订单页，观察地址、商品规格和价格如何显示。该页源码没有接完提交订单，联调时可以把确认页当成本轮检查的终点。
