@@ -1,6 +1,7 @@
 <a name="韶商汇--shaoshop"></a>
+<a name="-韶商汇--shaoshop"></a>
 
-# 🛒 韶商汇 · ShaoShop
+# 🛒 韶商汇
 
 <p align="center">
   <img src="docs/showcase/shaoshop-banner.jpg" width="960" alt="韶商汇微信小程序源码封面，右侧是装着橘子和青菜的编织购物袋">
@@ -8,7 +9,7 @@
 
 **一个可以从商品分类一路读到确认订单页的微信小程序前端。** 用 WXML、WXSS 和 JavaScript 编写。
 
-[🛒 跟着选一袋橘子](#用一袋橘子走一遍) · [🧰 本机调试](#在本机调试)
+[🛒 选一袋橘子](#用一袋橘子走一遍) · [🧰 调试](#在本机调试)
 
 [项目介绍](https://huahua-technophile.github.io/ShaoShop/) · [配套管理端](https://github.com/HuaHua-Technophile/ShaoShop-Admin)
 
