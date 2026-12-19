@@ -2,13 +2,42 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <meta name="darkreader-lock">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    (() => {
+      const key = 'appearance:' + location.pathname.replace(/index[.]html$/, '');
+      const media = matchMedia('(prefers-color-scheme: dark)');
+      let mode;
+      try { mode = localStorage.getItem(key); } catch {}
+      if (!['light', 'dark'].includes(mode)) mode = 'auto';
+      function apply() {
+        const dark = mode === 'auto' ? media.matches : mode === 'dark';
+        document.documentElement.dataset.scheme = dark ? 'dark' : 'light';
+        document.querySelector('meta[name=color-scheme]').content = dark ? 'dark' : 'only light';
+        document.querySelector('meta[name=theme-color]').content = dark ? '#151719' : '#ffffff';
+      }
+      apply();
+      media.addEventListener('change', apply);
+      document.addEventListener('DOMContentLoaded', () => {
+        const select = document.getElementById('appearance');
+        select.value = mode;
+        select.hidden = false;
+        select.addEventListener('change', () => {
+          mode = select.value;
+          try { localStorage.setItem(key, mode); } catch {}
+          apply();
+        });
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="韶商汇是一个本地商城微信小程序前端。介绍从浏览商品、选择规格到查看购物车及确认订单的源码和本地预览方式。">
-  <meta name="theme-color" content="#312964">
   <title>韶商汇 ShaoShop · 微信小程序商城源码</title>
   <link rel="canonical" href="https://huahua-technophile.github.io/ShaoShop/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=scheme1">
   <meta property="og:type" content="website">
   <meta property="og:title" content="韶商汇 ShaoShop · 微信小程序商城源码">
   <meta property="og:description" content="沿着一个购物流程，读懂韶商汇的小程序页面和前端源码。">
@@ -29,6 +58,7 @@
         <a href="#journey">购物流程</a>
         <a href="#preview">本地预览</a>
         <a href="https://github.com/HuaHua-Technophile/ShaoShop">GitHub</a>
+        <select hidden id="appearance" aria-label="配色"><option value="auto">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select>
       </nav>
     </div>
   </header>
