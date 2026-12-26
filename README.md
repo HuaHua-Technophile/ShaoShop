@@ -10,10 +10,11 @@
   <a href="#guide-2"><img alt="确认订单" src="https://img.shields.io/badge/%E7%A1%AE%E8%AE%A4%E8%AE%A2%E5%8D%95-7250bd?style=flat-square"></a>
 </div>
 
-<table>
-<tr><td>
+<div align="center">
 
 **一个可以从商品分类一路读到确认订单页的微信小程序前端。** 用 WXML、WXSS 和 JavaScript 编写。
+
+</div>
 
 <div align="center">
 
@@ -21,16 +22,27 @@
 
 </div>
 
-</td></tr>
-</table>
+<div align="center">
+
+*项目封面使用生成插画。*
+
+</div>
 
 <a name="从哪里开始"></a>
 
 ## 🧭 从哪里开始
 
-[![韶商汇四步购物流程图：找商品、选规格、勾选购物车、到确认订单页](docs/showcase/checkout-flow.jpg)](docs/showcase/checkout-flow.jpg)
+<div align="center">
+
+[![韶商汇四步购物流程图：找商品、选规格、勾选购物车、到确认订单页](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/ShaoShop@main/docs/showcase/checkout-flow.jpg)](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/ShaoShop@main/docs/showcase/checkout-flow.jpg)
+
+</div>
+
+<div align="center">
 
 *上图按现有源码绘制，点开可看大图。阅读图片以外的实现细节，可从[源码地图](#源码地图)进入。*
+
+</div>
 
 > [!NOTE]
 > 当前可核对至确认订单页，包含商品规格、价格和收货信息的展示。提交订单与支付尚未接完。
@@ -97,5 +109,3 @@ cd ShaoShop
 ## 🔗 配套项目与接口
 
 [**ShaoShop-Admin**](https://github.com/HuaHua-Technophile/ShaoShop-Admin) 是配套的 Vue 3 商城管理后台前端。小程序面向购物端，后台面向管理端。两者分别向业务 API 发请求，搭建测试环境时需要另行准备兼容的服务。
-
-*项目封面使用生成插画。*
