@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/showcase/shaoshop-banner.jpg" width="960" alt="韶商汇微信小程序源码封面，右侧是装着橘子和青菜的编织购物袋">
+  <img src="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/ShaoShop@main/docs/showcase/shaoshop-banner.jpg" width="960" alt="韶商汇微信小程序源码封面，右侧是装着橘子和青菜的编织购物袋">
 </p>
 
 <h1 align="center"><a name="韶商汇--shaoshop"></a><a name="-韶商汇--shaoshop"></a><a name="-韶商汇"></a>🛒 韶商汇</h1>
