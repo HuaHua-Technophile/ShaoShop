@@ -1,17 +1,28 @@
-<a name="韶商汇--shaoshop"></a>
-<a name="-韶商汇--shaoshop"></a>
-
-# 🛒 韶商汇
-
 <p align="center">
   <img src="docs/showcase/shaoshop-banner.jpg" width="960" alt="韶商汇微信小程序源码封面，右侧是装着橘子和青菜的编织购物袋">
 </p>
 
+<h1 align="center"><a name="韶商汇--shaoshop"></a><a name="-韶商汇--shaoshop"></a><a name="-韶商汇"></a>🛒 韶商汇</h1>
+
+<div align="center">
+  <a href="#guide-4"><img alt="微信小程序" src="https://img.shields.io/badge/%E5%BE%AE%E4%BF%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F-6252ac?style=flat-square"></a>
+  <a href="#guide-3"><img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-087c90?style=flat-square"></a>
+  <a href="#guide-2"><img alt="确认订单" src="https://img.shields.io/badge/%E7%A1%AE%E8%AE%A4%E8%AE%A2%E5%8D%95-7250bd?style=flat-square"></a>
+</div>
+
+<table>
+<tr><td>
+
 **一个可以从商品分类一路读到确认订单页的微信小程序前端。** 用 WXML、WXSS 和 JavaScript 编写。
 
-[🛒 选一袋橘子](#用一袋橘子走一遍) · [🧰 调试](#在本机调试)
+<div align="center">
 
-[项目介绍](https://huahua-technophile.github.io/ShaoShop/) · [配套管理端](https://github.com/HuaHua-Technophile/ShaoShop-Admin)
+[🛒 选一袋橘子](#用一袋橘子走一遍) · [🧰 调试](#在本机调试)<br>[项目介绍](https://huahua-technophile.github.io/ShaoShop/) · [配套管理端](https://github.com/HuaHua-Technophile/ShaoShop-Admin)
+
+</div>
+
+</td></tr>
+</table>
 
 <a name="从哪里开始"></a>
 
@@ -26,6 +37,8 @@
 
 <a name="用一袋橘子走一遍"></a>
 
+<a name="guide-2"></a>
+
 ## 🍊 用一袋橘子走一遍
 
 > **测试起点** · 当季橘子 / 500 g 每袋 / 在购物车把 1 袋改成 2 袋
@@ -38,6 +51,8 @@
 4. **打开确认订单页。** 从购物车点结算，检查确认页的商品和收货信息区域。现有结算模板有按钮绑定，配套脚本还没有完成订单提交和支付处理。本仓库可核对的流程到确认页为止。[确认页模板](pages/settlement/settlement.wxml) · [确认页脚本](pages/settlement/settlement.js)
 
 <a name="源码地图"></a>
+
+<a name="guide-3"></a>
 
 ## 🗂️ 源码地图
 
@@ -53,6 +68,8 @@
 项目保留了[搜索页](pages/searchInput/)和[优惠券页](pages/coupon/)的界面入口。这两个页面的脚本以生命周期方法为主，关键词检索与优惠券使用的完整流程仍需接入。
 
 <a name="在本机调试"></a>
+
+<a name="guide-4"></a>
 
 ## 🧰 在本机调试
 
